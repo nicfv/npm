@@ -68,6 +68,11 @@ describe('color constructors', () => {
         assert.strictEqual(rgb.toString(), hsl.toString());
     });
 
+    it('wraps hues that round up to a full turn', () => {
+        assert.strictEqual(Color.rgb(255, 0, 1).hue, 0);
+        assert.strictEqual(Color.rgb(255, 0, 3).hue, 359);
+    });
+
     it('should throw an error for invalid hex', () => {
         assert.throws(() => Color.hex('#INVALID'), /invalid hex/i);
         assert.throws(() => Color.hex('turquoise'), /invalid hex/i);

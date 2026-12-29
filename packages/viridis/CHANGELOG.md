@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.7.2
+
+- Keep `Color.hue` in [0, 360) when rounding near red
+
 ## 1.7.1
 
 - Fix typo in `Color.hsl()` documentation

@@ -34,7 +34,7 @@ export class Color {
         this.alpha = Math.round(SMath.clamp(alpha, 0, 100));
         // Compute HSL color values
         const hsl: HSL = rgb2hsl({ red: this.red, green: this.green, blue: this.blue });
-        this.hue = Math.round(hsl.hue % 360);
+        this.hue = Math.round(hsl.hue) % 360;
         this.saturation = Math.round(SMath.clamp(hsl.saturation, 0, 100));
         this.lightness = Math.round(SMath.clamp(hsl.lightness, 0, 100));
     }
